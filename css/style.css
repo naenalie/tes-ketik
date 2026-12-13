@@ -38,6 +38,10 @@ body {
 }
 button { font: inherit; color: inherit; }
 a { color: inherit; }
+/* the small-caps face reads best set in full capitals */
+.cap, .steps li, .lab, .numtag, .pill, .tag-m, .pouch-text, .bookmark, .hang span, .flag,
+.animal figcaption, .n-chars dt, .n-chart figcaption, .notebook th, .erase, .tab, .pb span,
+.blurred span, .torn, .ticket, .title, .notebook h2, .meaning em, .glyph { text-transform: uppercase; }
 kbd {
   font: inherit;
   border: 2px solid var(--ink);
