@@ -3,15 +3,23 @@ import { generateWords, PERIBAHASA, pick } from './words.js';
 
 const STORE_KEY = 'tes-ketik:v1';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const PAGE_COLORS = { time: '#293379', words: '#607829', quote: '#b81817' };
+const OPTIONS = { time: [15, 30, 60, 120], words: [10, 25, 50, 100] };
+const DEFAULT_N = { time: 30, words: 25 };
+// How fast you were, told as an animal from the yard.
+const ANIMALS = [
+  { below: 25, id: 'a-snail', name: 'pelan tapi pasti, kayak siput' },
+  { below: 50, id: 'a-cat', name: 'lincah kayak kucing' },
+  { below: Infinity, id: 'a-bird', name: 'ngebut kayak burung' },
+];
 const $ = id => document.getElementById(id);
 
 const els = {
-  modes: $('modes'), extras: $('extras'), sheetNo: $('sheet-no'), sheetDate: $('sheet-date'),
+  modes: $('modes'), extras: $('extras'), numtags: $('numtags'), sheetNo: $('sheet-no'),
+  tagMonth: $('tag-month'), tagDay: $('tag-day'), bestWpm: $('best-wpm'),
   test: $('test'), counter: $('counter'), paper: $('paper'), lines: $('lines'),
   words: $('words'), caret: $('caret'), input: $('input'),
   result: $('result'), chart: $('chart'), history: $('history'), hRows: $('h-rows'), hCount: $('h-count'),
-  clear: $('clear'), counterUnit: $('counter-unit'), themeColor: $('theme-color'),
+  clear: $('clear'), counterUnit: $('counter-unit'),
 };
 
 const store = loadStore();
@@ -24,12 +32,16 @@ let lastStats = null;
 
 function loadStore() {
   const base = {
-    settings: { mode: 'time', n: 30, punctuation: false, numbers: false },
+    settings: { mode: 'time', n: 30, punctuation: false, numbers: false, last: { ...DEFAULT_N } },
     history: [], best: {}, sheet: 0,
   };
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-    return { ...base, ...saved, settings: { ...base.settings, ...saved.settings } };
+    const merged = { ...base, ...saved, settings: { ...base.settings, ...saved.settings } };
+    const s = merged.settings;
+    s.last = { ...DEFAULT_N, ...s.last };
+    if (s.mode !== 'quote' && !OPTIONS[s.mode]?.includes(s.n)) { s.mode = 'time'; s.n = 30; }
+    return merged;
   } catch {
     return base;
   }
@@ -79,7 +91,7 @@ function newTest({ sameText = false } = {}) {
   els.result.hidden = true;
   els.test.hidden = false;
   document.body.classList.remove('typing');
-  els.sheetNo.textContent = String(store.sheet + 1).padStart(4, '0');
+  els.sheetNo.textContent = String(store.sheet + 1);
   syncModeButtons();
   updateCounter();
   placeCaret();
@@ -318,6 +330,10 @@ function showResult() {
   $('r-missed').textContent = c.missed;
   $('r-time').textContent = `${fmt(st.seconds, 1)} dtk`;
   $('r-mode').textContent = modeLabel(s);
+  const animal = ANIMALS.find(a => st.wpm < a.below);
+  $('r-animal').setAttribute('href', `#${animal.id}`);
+  $('r-animal-name').textContent = animal.name;
+  renderBest();
 
   let note = '';
   if (!counts) note = 'ketepatan di bawah 60%, tidak masuk rekor';
@@ -416,8 +432,8 @@ function renderHistory() {
 
 function syncModeButtons() {
   const s = store.settings;
-  for (const b of els.modes.querySelectorAll('[data-mode]')) {
-    const on = b.dataset.mode === s.mode && (s.mode === 'quote' || Number(b.dataset.n) === s.n);
+  for (const b of els.modes.querySelectorAll('[data-pick]')) {
+    const on = b.dataset.pick === s.mode;
     b.classList.toggle('on', on);
     b.setAttribute('aria-current', on ? 'true' : 'false');
   }
@@ -425,18 +441,46 @@ function syncModeButtons() {
     b.setAttribute('aria-pressed', String(!!s[b.dataset.toggle]));
   }
   els.extras.hidden = s.mode === 'quote';
-  // Each mode prints on its own colour.
-  document.documentElement.dataset.mode = s.mode;
-  els.themeColor.content = PAGE_COLORS[s.mode];
+
+  // The yellow tags hanging under the chain: how long, or how many words.
+  if (s.mode === 'quote') {
+    const tag = document.createElement('span');
+    tag.className = 'numtag on';
+    tag.textContent = 'satu peribahasa acak';
+    els.numtags.replaceChildren(tag);
+    return;
+  }
+  const unit = s.mode === 'time' ? 'detik' : 'kata';
+  els.numtags.replaceChildren(...OPTIONS[s.mode].map(n => {
+    const b = document.createElement('button');
+    b.className = 'numtag';
+    b.dataset.n = n;
+    const on = n === s.n;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-current', on ? 'true' : 'false');
+    b.textContent = on ? `${n} ${unit}` : String(n);
+    if (!on) b.setAttribute('aria-label', `${n} ${unit}`);
+    return b;
+  }));
+}
+
+function renderBest() {
+  const best = Math.max(0, ...Object.values(store.best).map(b => b.wpm));
+  els.bestWpm.textContent = best ? fmt(best) : '-';
 }
 
 els.modes.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const s = store.settings;
-  if (b.dataset.mode) {
-    s.mode = b.dataset.mode;
-    if (b.dataset.n) s.n = Number(b.dataset.n);
+  if (b.dataset.pick) {
+    if (b.dataset.pick === s.mode) return;
+    s.mode = b.dataset.pick;
+    if (s.mode !== 'quote') s.n = s.last[s.mode] ?? DEFAULT_N[s.mode];
+  } else if (b.dataset.n) {
+    if (Number(b.dataset.n) === s.n) return;
+    s.n = Number(b.dataset.n);
+    s.last[s.mode] = s.n;
   } else if (b.dataset.toggle) {
     s[b.dataset.toggle] = !s[b.dataset.toggle];
   }
@@ -444,6 +488,8 @@ els.modes.addEventListener('click', e => {
   newTest();
 });
 
+$('start').addEventListener('click', () => focusInput());
+$('skip').addEventListener('click', () => newTest());
 $('again').addEventListener('click', () => newTest());
 $('repeat').addEventListener('click', () => newTest({ sameText: true }));
 
@@ -462,6 +508,7 @@ els.clear.addEventListener('click', () => {
   els.clear.textContent = 'riwayat dihapus';
   setTimeout(() => { els.clear.textContent = 'hapus riwayat'; }, 2000);
   renderHistory();
+  renderBest();
 });
 
 let resizeFrame;
@@ -476,7 +523,9 @@ window.addEventListener('resize', () => {
 /* ---------- boot ---------- */
 
 const today = new Date();
-els.sheetDate.textContent = `${today.getDate()} ${MONTHS[today.getMonth()]} ${today.getFullYear()}`;
+els.tagMonth.textContent = MONTHS[today.getMonth()].toUpperCase();
+els.tagDay.textContent = String(today.getDate());
 renderHistory();
+renderBest();
 newTest();
 document.fonts?.ready.then(placeCaret);
