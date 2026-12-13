@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tes ketik: latihan mengetik bahasa Indonesia</title>
+  <meta name="description" content="Tes kecepatan mengetik dengan kata-kata bahasa Indonesia. Mode waktu, jumlah kata, dan peribahasa.">
+  <meta name="theme-color" content="#f4e9cf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='3' width='28' height='26' rx='7' fill='%23e5a300' stroke='%23161616' stroke-width='2.5'/%3E%3Crect x='6' y='6' width='20' height='16' rx='4' fill='%23f7c948'/%3E%3Ctext x='16' y='19' font-family='Arial Black,sans-serif' font-size='13' text-anchor='middle' fill='%23161616'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div class="sheet">
+    <header class="head">
+      <div class="logo">
+        <svg class="keycap" viewBox="0 0 80 76" aria-hidden="true">
+          <rect x="3" y="6" width="74" height="66" rx="16" fill="#e5a300" stroke="#161616" stroke-width="4"/>
+          <rect x="13" y="12" width="54" height="44" rx="10" fill="#f7c948" stroke="#161616" stroke-width="3"/>
+          <text x="40" y="47" text-anchor="middle">K</text>
+        </svg>
+        <h1 aria-label="tes ketik"><span>t</span><span>e</span><span>s</span> <span>k</span><span>e</span><span>t</span><span>i</span><span>k</span></h1>
+        <svg class="zap" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 L2 8 M20 9 L20 1 M32 14 L38 8"/></svg>
+      </div>
+      <p class="tag">kata kecil,<br>waktu singkat</p>
+      <dl class="meta">
+        <div><dt>no.</dt><dd id="sheet-no">0001</dd></div>
+        <div><dt>tgl.</dt><dd id="sheet-date"></dd></div>
+      </dl>
+    </header>
+
+    <nav class="modes" id="modes" aria-label="Pilihan tes">
+      <div class="group g-time">
+        <span class="gname">waktu</span>
+        <button data-mode="time" data-n="15">15</button>
+        <button data-mode="time" data-n="30">30</button>
+        <button data-mode="time" data-n="60">60</button>
+        <button data-mode="time" data-n="120">120</button>
+      </div>
+      <div class="group g-words">
+        <span class="gname">kata</span>
+        <button data-mode="words" data-n="10">10</button>
+        <button data-mode="words" data-n="25">25</button>
+        <button data-mode="words" data-n="50">50</button>
+        <button data-mode="words" data-n="100">100</button>
+      </div>
+      <div class="group g-quote">
+        <button data-mode="quote">peribahasa</button>
+      </div>
+      <div class="group g-extra" id="extras">
+        <button data-toggle="punctuation" aria-pressed="false">+ tanda baca</button>
+        <button data-toggle="numbers" aria-pressed="false">+ angka</button>
+      </div>
+    </nav>
+
+    <main>
+      <section class="test" id="test">
+        <div class="paper" id="paper">
+          <div class="counter" id="counter" aria-live="off"></div>
+          <div class="lines" id="lines"><div class="words" id="words"></div><div class="caret" id="caret"></div></div>
+          <input id="input" class="input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Ketik di sini">
+          <div class="blurred" id="blurred"><span>klik di sini, atau tekan tombol apa saja</span></div>
+        </div>
+        <p class="hint"><kbd>esc</kbd> ulang dengan kata baru<span class="more"> · waktu mulai jalan saat huruf pertama diketik</span></p>
+      </section>
+
+      <section class="result" id="result" hidden>
+        <div class="tiles">
+          <div class="tile t-wpm">
+            <span class="tl">kata per menit</span>
+            <span class="tv" id="r-wpm">0</span>
+            <span class="tsub" id="r-mode"></span>
+            <span class="note" id="r-note"></span>
+          </div>
+          <div class="tile t-acc"><span class="tl">ketepatan</span><span class="tv" id="r-acc"></span></div>
+          <div class="tile t-raw"><span class="tl">mentah</span><span class="tv" id="r-raw"></span></div>
+          <div class="tile t-cons"><span class="tl">konsistensi</span><span class="tv" id="r-cons"></span></div>
+          <div class="tile t-time"><span class="tl">waktu</span><span class="tv" id="r-time"></span></div>
+          <div class="tile t-chars wide">
+            <span class="tl">huruf</span>
+            <span class="tv" id="r-chars"></span>
+            <span class="tsub">benar / salah / berlebih / terlewat</span>
+          </div>
+        </div>
+        <p class="meaning" id="r-meaning" hidden></p>
+        <figure class="panel chart">
+          <svg id="chart" role="img" aria-label="Grafik kecepatan per detik"></svg>
+          <figcaption><span class="key k-wpm"></span>kata per menit <span class="key k-raw"></span>mentah <span class="key k-err"></span>salah ketik</figcaption>
+        </figure>
+        <div class="actions">
+          <button id="again" class="btn btn-main">ulang, kata baru</button>
+          <button id="repeat" class="btn">ulang teks yang sama</button>
+        </div>
+      </section>
+
+      <section class="panel history" id="history" hidden>
+        <h2>riwayat <span id="h-count"></span></h2>
+        <table>
+          <thead><tr><th>tgl.</th><th>tes</th><th class="n">kpm</th><th class="n">tepat</th><th></th></tr></thead>
+          <tbody id="h-rows"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>405 kata dasar dan 30 peribahasa. Rekor tersimpan di peramban ini saja.</span>
+      <span class="foot-links">
+        <button id="clear" class="link">hapus riwayat</button>
+        <a href="https://github.com/naenalie/tes-ketik">kode di github</a>
+      </span>
+    </footer>
+  </div>
+  <script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>
