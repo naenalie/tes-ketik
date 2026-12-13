@@ -1,121 +1,152 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-mode="time">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tes ketik: latihan mengetik bahasa Indonesia</title>
   <meta name="description" content="Tes kecepatan mengetik dengan kata-kata bahasa Indonesia. Mode waktu, jumlah kata, dan peribahasa.">
-  <meta name="theme-color" content="#f4e9cf">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='3' width='28' height='26' rx='7' fill='%23e5a300' stroke='%23161616' stroke-width='2.5'/%3E%3Crect x='6' y='6' width='20' height='16' rx='4' fill='%23f7c948'/%3E%3Ctext x='16' y='19' font-family='Arial Black,sans-serif' font-size='13' text-anchor='middle' fill='%23161616'%3EK%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#293379" id="theme-color">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23293379'/%3E%3Cpath d='M6 9 Q7 5 11 6 L24 7 Q28 8 27 12 L26 23 Q25 27 21 26 L9 25 Q5 24 6 20 Z' fill='%23e5a300' stroke='%23161616' stroke-width='2.2'/%3E%3Ctext x='16.5' y='21' font-family='Arial Black,sans-serif' font-size='12' text-anchor='middle' fill='%23161616'%3EK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Titan+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
-  <div class="sheet">
-    <header class="head">
-      <div class="logo">
-        <svg class="keycap" viewBox="0 0 80 76" aria-hidden="true">
-          <rect x="3" y="6" width="74" height="66" rx="16" fill="#e5a300" stroke="#161616" stroke-width="4"/>
-          <rect x="13" y="12" width="54" height="44" rx="10" fill="#f7c948" stroke="#161616" stroke-width="3"/>
-          <text x="40" y="47" text-anchor="middle">K</text>
+  <div class="poster">
+    <header class="top">
+      <p class="corner tl">latihan<br>mengetik<br>bahasa indonesia</p>
+      <p class="corner tr">no. <span id="sheet-no">0001</span><br><span id="sheet-date"></span></p>
+
+      <h1 class="title">
+        <span class="sr">tes ketik</span>
+        <svg viewBox="0 0 640 190" aria-hidden="true">
+          <defs><path id="arch" d="M 28 172 Q 320 18 612 172"/></defs>
+          <text class="title-back"><textPath href="#arch" startOffset="50%" text-anchor="middle">TES KETIK</textPath></text>
+          <text class="title-front"><textPath href="#arch" startOffset="50%" text-anchor="middle">TES KETIK</textPath></text>
         </svg>
-        <h1 aria-label="tes ketik"><span>t</span><span>e</span><span>s</span> <span>k</span><span>e</span><span>t</span><span>i</span><span>k</span></h1>
-        <svg class="zap" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 L2 8 M20 9 L20 1 M32 14 L38 8"/></svg>
-      </div>
-      <p class="tag">kata kecil,<br>waktu singkat</p>
-      <dl class="meta">
-        <div><dt>no.</dt><dd id="sheet-no">0001</dd></div>
-        <div><dt>tgl.</dt><dd id="sheet-date"></dd></div>
-      </dl>
+      </h1>
+
+      <svg class="keys" viewBox="0 0 260 170" aria-hidden="true">
+        <g class="dash">
+          <path d="M18 40 l14 6 M10 64 l16 1 M20 88 l13 -5"/>
+          <path d="M226 26 l10 -10 M238 52 l15 -3 M232 78 l12 6"/>
+        </g>
+        <!-- left key, lettuce, tipped back -->
+        <g transform="rotate(-14 78 104)">
+          <path class="ink-fill" d="M40 76 Q38 62 52 61 L104 59 Q118 59 119 72 L122 124 Q123 138 108 139 L56 141 Q42 141 41 128 Z"/>
+          <path class="body" fill="var(--lettuce)" d="M40 76 Q38 62 52 61 L104 59 Q118 59 119 72 L122 124 Q123 138 108 139 L56 141 Q42 141 41 128 Z" transform="translate(-3 -5)"/>
+          <path fill="#c9cf63" stroke="#161616" stroke-width="3.5" stroke-linejoin="round" d="M50 70 Q50 64 56 64 L100 63 Q106 63 107 69 L108 112 Q108 118 102 118 L58 119 Q51 119 51 113 Z" transform="translate(-3 -5)"/>
+          <text x="76" y="108" class="cap-letter">T</text>
+          <path class="hl" d="M57 74 l0 14 M57 94 l0 4" transform="translate(-3 -5)"/>
+        </g>
+        <!-- right key, orange, jumping up -->
+        <g transform="rotate(10 176 70)">
+          <path class="ink-fill" d="M138 40 Q137 26 151 26 L203 25 Q217 25 217 39 L218 92 Q218 106 204 106 L152 107 Q138 107 138 93 Z"/>
+          <path class="body" fill="var(--orange)" d="M138 40 Q137 26 151 26 L203 25 Q217 25 217 39 L218 92 Q218 106 204 106 L152 107 Q138 107 138 93 Z" transform="translate(-3 -5)"/>
+          <path fill="#f6a24a" stroke="#161616" stroke-width="3.5" stroke-linejoin="round" d="M148 35 Q148 29 154 29 L198 29 Q204 29 204 35 L205 78 Q205 84 199 84 L155 85 Q149 85 149 79 Z" transform="translate(-3 -5)"/>
+          <text x="174" y="74" class="cap-letter">K</text>
+          <path class="hl" d="M155 39 l0 14 M155 59 l0 4" transform="translate(-3 -5)"/>
+        </g>
+        <g class="confetti">
+          <path d="M128 150 l10 -4" stroke="var(--yellow)"/>
+          <path d="M150 140 l4 10" stroke="var(--red)"/>
+          <path d="M200 132 l12 2" stroke="var(--lettuce)"/>
+          <path d="M120 18 l6 9" stroke="var(--yellow)"/>
+          <path d="M240 116 l-3 11" stroke="var(--orange)"/>
+        </g>
+      </svg>
+      <svg class="marks" viewBox="0 0 90 70" aria-hidden="true">
+        <path d="M8 16 l22 -2" stroke="var(--lettuce)"/>
+        <path d="M46 4 l2 18" stroke="var(--orange)"/>
+        <path d="M22 44 l-2 16" stroke="var(--cream)"/>
+        <path d="M54 56 l20 -4" stroke="var(--yellow)"/>
+      </svg>
     </header>
 
     <nav class="modes" id="modes" aria-label="Pilihan tes">
-      <div class="group g-time">
-        <span class="gname">waktu</span>
+      <div class="sticker s-time">
+        <span class="gname">detik</span>
         <button data-mode="time" data-n="15">15</button>
         <button data-mode="time" data-n="30">30</button>
         <button data-mode="time" data-n="60">60</button>
         <button data-mode="time" data-n="120">120</button>
       </div>
-      <div class="group g-words">
+      <div class="sticker s-words">
         <span class="gname">kata</span>
         <button data-mode="words" data-n="10">10</button>
         <button data-mode="words" data-n="25">25</button>
         <button data-mode="words" data-n="50">50</button>
         <button data-mode="words" data-n="100">100</button>
       </div>
-      <div class="group g-quote">
+      <div class="sticker s-quote">
         <button data-mode="quote">peribahasa</button>
       </div>
-      <div class="group g-extra" id="extras">
-        <button data-toggle="punctuation" aria-pressed="false">+ tanda baca</button>
-        <button data-toggle="numbers" aria-pressed="false">+ angka</button>
+      <div class="sticker s-extra" id="extras">
+        <button data-toggle="punctuation" aria-pressed="false">tanda baca</button>
+        <button data-toggle="numbers" aria-pressed="false">angka</button>
       </div>
     </nav>
 
     <main>
       <section class="test" id="test">
+        <div class="counter-row"><span class="counter" id="counter" aria-live="off"></span><span class="counter-unit" id="counter-unit"></span></div>
         <div class="paper" id="paper">
-          <div class="counter" id="counter" aria-live="off"></div>
           <div class="lines" id="lines"><div class="words" id="words"></div><div class="caret" id="caret"></div></div>
           <input id="input" class="input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Ketik di sini">
-          <div class="blurred" id="blurred"><span>klik di sini, atau tekan tombol apa saja</span></div>
+          <div class="blurred" id="blurred"><span>klik di sini atau tekan huruf apa saja</span></div>
         </div>
-        <p class="hint"><kbd>esc</kbd> ulang dengan kata baru<span class="more"> · waktu mulai jalan saat huruf pertama diketik</span></p>
+        <p class="hint"><kbd>esc</kbd> ganti kata <span class="more">/ waktu jalan begitu huruf pertama diketik</span></p>
       </section>
 
       <section class="result" id="result" hidden>
-        <div class="tiles">
-          <div class="tile t-wpm">
-            <span class="tl">kata per menit</span>
-            <span class="tv" id="r-wpm">0</span>
-            <span class="tsub" id="r-mode"></span>
+        <div class="board">
+          <div class="b-wpm">
+            <span class="lab">kata per menit</span>
+            <span class="big" id="r-wpm">0</span>
+            <span class="sub" id="r-mode"></span>
             <span class="note" id="r-note"></span>
           </div>
-          <div class="tile t-acc"><span class="tl">ketepatan</span><span class="tv" id="r-acc"></span></div>
-          <div class="tile t-raw"><span class="tl">mentah</span><span class="tv" id="r-raw"></span></div>
-          <div class="tile t-cons"><span class="tl">konsistensi</span><span class="tv" id="r-cons"></span></div>
-          <div class="tile t-time"><span class="tl">waktu</span><span class="tv" id="r-time"></span></div>
-          <div class="tile t-chars">
-            <span class="tl">huruf</span>
-            <dl class="split">
-              <div><dt>benar</dt><dd id="r-ok"></dd></div>
-              <div><dt>salah</dt><dd id="r-bad"></dd></div>
-              <div><dt>berlebih</dt><dd id="r-extra"></dd></div>
-              <div><dt>terlewat</dt><dd id="r-missed"></dd></div>
-            </dl>
-          </div>
+          <div class="b-acc"><div class="disc"><span class="big" id="r-acc"></span><span class="lab">tepat</span></div></div>
+          <div class="b-raw"><span class="lab">mentah</span><span class="big" id="r-raw"></span></div>
+          <div class="b-cons"><span class="lab">konsistensi</span><span class="big" id="r-cons"></span></div>
+          <div class="b-time"><span class="lab">waktu</span><span class="big" id="r-time"></span></div>
+          <dl class="b-chars">
+            <div><dd id="r-ok"></dd><dt>huruf benar</dt></div>
+            <div><dd id="r-bad"></dd><dt>salah</dt></div>
+            <div><dd id="r-extra"></dd><dt>berlebih</dt></div>
+            <div><dd id="r-missed"></dd><dt>terlewat</dt></div>
+          </dl>
         </div>
         <p class="meaning" id="r-meaning" hidden></p>
-        <figure class="panel chart">
+        <figure class="chart">
+          <figcaption><b>kecepatan tiap detik</b><span><i class="key k-wpm"></i>kata/menit <i class="key k-raw"></i>mentah <i class="key k-err"></i>salah ketik</span></figcaption>
           <svg id="chart" role="img" aria-label="Grafik kecepatan per detik"></svg>
-          <figcaption><span class="key k-wpm"></span>kata per menit <span class="key k-raw"></span>mentah <span class="key k-err"></span>salah ketik</figcaption>
         </figure>
         <div class="actions">
-          <button id="again" class="btn btn-main">ulang, kata baru</button>
-          <button id="repeat" class="btn">ulang teks yang sama</button>
+          <button id="again" class="btn-main">lagi, kata baru</button>
+          <button id="repeat" class="btn-plain">ulang teks yang sama</button>
+          <span class="enter"><kbd>enter</kbd> juga bisa</span>
         </div>
       </section>
 
-      <section class="panel history" id="history" hidden>
+      <section class="history" id="history" hidden>
         <h2>riwayat <span id="h-count"></span></h2>
         <table>
-          <thead><tr><th>tgl.</th><th>tes</th><th class="n">kpm</th><th class="n">tepat</th><th></th></tr></thead>
+          <thead><tr><th>kapan</th><th>tes</th><th class="n">kpm</th><th class="n">tepat</th><th></th></tr></thead>
           <tbody id="h-rows"></tbody>
         </table>
       </section>
     </main>
 
     <footer class="foot">
-      <span>405 kata dasar dan 30 peribahasa. Rekor tersimpan di peramban ini saja.</span>
+      <span>405 kata dasar &amp; 30 peribahasa<br>rekor disimpan di peramban ini saja</span>
       <span class="foot-links">
         <button id="clear" class="link">hapus riwayat</button>
         <a href="https://github.com/naenalie/tes-ketik">kode di github</a>
       </span>
     </footer>
   </div>
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

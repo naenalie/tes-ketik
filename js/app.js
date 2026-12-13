@@ -3,6 +3,7 @@ import { generateWords, PERIBAHASA, pick } from './words.js';
 
 const STORE_KEY = 'tes-ketik:v1';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const PAGE_COLORS = { time: '#293379', words: '#607829', quote: '#b81817' };
 const $ = id => document.getElementById(id);
 
 const els = {
@@ -10,7 +11,7 @@ const els = {
   test: $('test'), counter: $('counter'), paper: $('paper'), lines: $('lines'),
   words: $('words'), caret: $('caret'), input: $('input'),
   result: $('result'), chart: $('chart'), history: $('history'), hRows: $('h-rows'), hCount: $('h-count'),
-  clear: $('clear'),
+  clear: $('clear'), counterUnit: $('counter-unit'), themeColor: $('theme-color'),
 };
 
 const store = loadStore();
@@ -166,8 +167,10 @@ function updateCounter() {
   const s = store.settings;
   if (s.mode === 'time') {
     els.counter.textContent = String(Math.max(0, Math.ceil(s.n - test.elapsed())));
+    els.counterUnit.textContent = 'detik lagi';
   } else {
     els.counter.textContent = `${Math.min(test.index, test.words.length)}/${test.words.length}`;
+    els.counterUnit.textContent = 'kata';
   }
 }
 
@@ -422,6 +425,9 @@ function syncModeButtons() {
     b.setAttribute('aria-pressed', String(!!s[b.dataset.toggle]));
   }
   els.extras.hidden = s.mode === 'quote';
+  // Each mode prints on its own colour.
+  document.documentElement.dataset.mode = s.mode;
+  els.themeColor.content = PAGE_COLORS[s.mode];
 }
 
 els.modes.addEventListener('click', e => {
