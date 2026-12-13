@@ -10,13 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Titan+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <div class="poster">
+    <i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i><i class="tape t3" aria-hidden="true"></i><i class="tape t4" aria-hidden="true"></i>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 24 24"><path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z"/></symbol></svg>
     <header class="top">
       <p class="corner tl">latihan<br>mengetik<br>bahasa indonesia</p>
-      <p class="corner tr">no. <span id="sheet-no">0001</span><br><span id="sheet-date"></span></p>
+      <p class="corner tr"><span class="seal">lembar<b id="sheet-no">0001</b><span id="sheet-date"></span></span></p>
 
       <h1 class="title">
         <span class="sr">tes ketik</span>
@@ -64,24 +66,25 @@
     </header>
 
     <nav class="modes" id="modes" aria-label="Pilihan tes">
-      <div class="sticker s-time">
-        <span class="gname">detik</span>
+      <div class="grp g-time">
+        <span class="stamp">detik</span>
         <button data-mode="time" data-n="15">15</button>
         <button data-mode="time" data-n="30">30</button>
         <button data-mode="time" data-n="60">60</button>
         <button data-mode="time" data-n="120">120</button>
       </div>
-      <div class="sticker s-words">
-        <span class="gname">kata</span>
+      <div class="grp g-words">
+        <span class="stamp">kata</span>
         <button data-mode="words" data-n="10">10</button>
         <button data-mode="words" data-n="25">25</button>
         <button data-mode="words" data-n="50">50</button>
         <button data-mode="words" data-n="100">100</button>
       </div>
-      <div class="sticker s-quote">
+      <div class="grp g-quote">
         <button data-mode="quote">peribahasa</button>
       </div>
-      <div class="sticker s-extra" id="extras">
+      <div class="grp g-extra" id="extras">
+        <span class="stamp">tambah</span>
         <button data-toggle="punctuation" aria-pressed="false">tanda baca</button>
         <button data-toggle="numbers" aria-pressed="false">angka</button>
       </div>
@@ -89,7 +92,7 @@
 
     <main>
       <section class="test" id="test">
-        <div class="counter-row"><span class="counter" id="counter" aria-live="off"></span><span class="counter-unit" id="counter-unit"></span></div>
+        <div class="counter-row"><svg class="spark sp1" aria-hidden="true"><use href="#star"/></svg><svg class="spark sp2" aria-hidden="true"><use href="#star"/></svg><span class="counter" id="counter" aria-live="off"></span><span class="counter-unit" id="counter-unit"></span></div>
         <div class="paper" id="paper">
           <div class="lines" id="lines"><div class="words" id="words"></div><div class="caret" id="caret"></div></div>
           <input id="input" class="input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Ketik di sini">
@@ -101,6 +104,8 @@
       <section class="result" id="result" hidden>
         <div class="board">
           <div class="b-wpm">
+            <svg class="spark sp3" aria-hidden="true"><use href="#star"/></svg>
+            <span class="badge">hasil</span>
             <span class="lab">kata per menit</span>
             <span class="big" id="r-wpm">0</span>
             <span class="sub" id="r-mode"></span>
@@ -146,6 +151,6 @@
       </span>
     </footer>
   </div>
-  <script type="module" src="js/app.js?v=6"></script>
+  <script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

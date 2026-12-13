@@ -1,5 +1,5 @@
 /* Six inks from a market stall: crates, tomatoes, citrus, two greens, oranges.
-   Everything is a flat block printed on top of one full-bleed colour. */
+   Flat cut-out blocks with thick ink edges, stuck on one full-bleed colour. */
 :root {
   --blue: #293379;
   --red: #b81817;
@@ -21,9 +21,11 @@
   --bg: var(--blue);
   --mark: var(--red);
   --disc: var(--orange);
+  --hot: var(--red);
+  --hard: 6px 6px 0 var(--ink);
 }
 html[data-mode="words"] { --bg: var(--beans); }
-html[data-mode="quote"] { --bg: var(--red); --mark: var(--blue); --disc: var(--blue); }
+html[data-mode="quote"] { --hot: var(--blue); --bg: var(--red); --mark: var(--blue); --disc: var(--blue); }
 
 * { box-sizing: border-box; }
 html { background: var(--paper); }
@@ -34,6 +36,7 @@ body {
   line-height: 1.5;
   color: var(--cream);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
@@ -87,7 +90,57 @@ main { flex: 1; }
   text-transform: uppercase;
 }
 .corner.tl { left: 6px; text-align: left; }
-.corner.tr { right: 6px; text-align: right; }
+.corner.tr { right: 4px; top: 2px; }
+.seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border: 3px solid var(--yellow);
+  border-radius: 50%;
+  outline: 2px dashed var(--yellow);
+  outline-offset: -10px;
+  color: var(--yellow);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(12deg);
+}
+.seal b { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: 0.02em; line-height: 1.1; }
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 96px;
+  height: 26px;
+  background: var(--lettuce);
+  opacity: 0.92;
+  pointer-events: none;
+}
+.t1 { top: -4px; left: -22px; transform: rotate(-38deg); }
+.t2 { top: -6px; right: -24px; transform: rotate(34deg); background: var(--yellow); }
+.t3 { bottom: -6px; left: -24px; transform: rotate(32deg); background: var(--orange); }
+.t4 { bottom: -4px; right: -22px; transform: rotate(-36deg); }
+.spark { position: absolute; width: 26px; height: 26px; fill: var(--yellow); pointer-events: none; }
+.counter-row { position: relative; }
+.sp1 { left: -34px; top: 4px; width: 22px; height: 22px; }
+.sp2 { right: 2%; top: 10px; width: 34px; height: 34px; fill: var(--cream); transform: rotate(14deg); }
+.sp3 { right: -16px; top: -18px; width: 40px; height: 40px; fill: var(--red); stroke: var(--ink); stroke-width: 1.6; }
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 18px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  transform: rotate(-4deg);
+}
 .title {
   margin: 0 auto;
   width: min(570px, 62%);
@@ -120,46 +173,80 @@ main { flex: 1; }
 }
 .marks path { stroke-width: 6; stroke-linecap: round; fill: none; }
 
-/* ---------- mode stickers ---------- */
+/* ---------- mode stickers: every choice is its own cut-out ---------- */
 .modes {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 14px;
-  margin: 18px 0 30px;
+  align-items: center;
+  gap: 18px 34px;
+  margin: 20px 0 34px;
   transition: opacity 0.25s;
 }
-.sticker {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 8px;
-  color: var(--ink);
+.grp { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 12px; }
+.grp[hidden] { display: none; }
+.stamp {
+  font-size: 11px;
   font-weight: 700;
-  font-size: 15px;
-  border-radius: 12px 5px 14px 6px;
-  transform: rotate(var(--r, 0deg));
-}
-.sticker[hidden] { display: none; }
-.s-time { background: var(--yellow); --r: -2deg; }
-.s-words { background: var(--lettuce); --r: 1.5deg; }
-.s-quote { background: var(--orange); --r: -1deg; }
-.s-extra { background: var(--cream); --r: 2deg; }
-.gname {
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 0 6px 0 4px;
+  color: var(--cream);
+  border: 2px dashed var(--cream);
+  padding: 3px 8px 4px;
+  border-radius: 3px;
+  transform: rotate(-7deg);
+  margin-right: 2px;
 }
-.sticker button {
-  padding: 4px 10px;
-  border-radius: 46% 54% 40% 60% / 58% 44% 56% 42%;
+.grp button {
+  --c: var(--yellow);
+  position: relative;
+  min-width: 56px;
+  padding: 7px 12px 9px;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--c);
+  border: 3px solid var(--ink);
+  border-radius: 6px 3px 7px 4px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.1s, box-shadow 0.1s;
 }
-.sticker button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
-.sticker button.on,
-.sticker button[aria-pressed="true"] { background: var(--ink); color: var(--cream); text-decoration: none; }
-.s-extra button[aria-pressed="false"]::before { content: "+ "; }
-.s-extra button[aria-pressed="true"]::before { content: "✓ "; }
+.grp button:nth-of-type(1) { --r: -3deg; }
+.grp button:nth-of-type(2) { --r: 2deg; margin-top: 8px; }
+.grp button:nth-of-type(3) { --r: -1.5deg; }
+.grp button:nth-of-type(4) { --r: 3.5deg; margin-top: -6px; }
+.g-words button { --c: var(--lettuce); }
+.g-quote button { --c: var(--orange); font-size: 21px; padding: 9px 16px 11px; --r: -2.5deg; }
+.g-extra button {
+  --c: var(--cream);
+  font: 700 14px var(--mono);
+  padding: 8px 12px;
+}
+.g-extra button[aria-pressed="false"]::before { content: "+ "; }
+.g-extra button[aria-pressed="true"]::before { content: "✓ "; }
+.grp button:hover { transform: rotate(var(--r, 0deg)) translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.grp button:active { transform: rotate(var(--r, 0deg)) translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+/* the chosen one: inverted, bigger, tilted, with a star stuck on */
+.grp button.on,
+.grp button[aria-pressed="true"] {
+  background: var(--hot);
+  color: var(--cream);
+  z-index: 1;
+  transform: rotate(calc(var(--r, 0deg) * -1.6)) scale(1.16);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.grp button.on::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  right: -14px;
+  width: 26px;
+  height: 26px;
+  background: var(--yellow);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
 
 /* ---------- typing ---------- */
 .test, .result, .history { max-width: 920px; margin-left: auto; margin-right: auto; }
@@ -271,6 +358,9 @@ body.typing .history { opacity: 0.15; }
   padding: 20px 22px 22px;
   border-radius: 6px 16px 8px 14px;
   transform: rotate(-1.2deg);
+  position: relative;
+  border: 4px solid var(--ink);
+  box-shadow: var(--hard);
 }
 .b-wpm .big { font-size: clamp(5.5rem, 13vw, 9rem); margin: 6px 0 4px; }
 .b-wpm .sub { display: block; font-weight: 700; font-size: 14px; }
@@ -299,10 +389,14 @@ body.typing .history { opacity: 0.15; }
   justify-content: center;
   text-align: center;
   transform: rotate(-6deg);
+  border: 4px solid var(--ink);
+  box-shadow: var(--hard);
 }
 .disc .big { font-size: clamp(2.4rem, 5vw, 3.4rem); }
 .b-raw, .b-cons {
   padding: 12px 16px 14px;
+  border: 4px solid var(--ink);
+  box-shadow: var(--hard);
   border-radius: 10px 4px 12px 5px;
 }
 .b-raw { grid-area: raw; background: var(--lettuce); transform: rotate(2deg); }
@@ -313,6 +407,7 @@ body.typing .history { opacity: 0.15; }
   background: var(--ink);
   color: var(--yellow);
   padding: 12px 18px 14px;
+  box-shadow: 6px 6px 0 var(--yellow);
   border-radius: 5px 12px 6px 10px;
   transform: rotate(1deg);
 }
@@ -335,8 +430,9 @@ body.typing .history { opacity: 0.15; }
   margin: 30px 0 0;
   background: var(--cream);
   color: var(--ink);
-  border-top: 7px solid var(--ink);
-  border-bottom: 7px solid var(--ink);
+  border: 4px solid var(--ink);
+  border-top-width: 9px;
+  box-shadow: var(--hard);
   padding: 12px 16px 8px;
 }
 .chart figcaption {
@@ -376,8 +472,10 @@ body.typing .history { opacity: 0.15; }
   border: 4px solid var(--ink);
   border-radius: 10px 4px 12px 6px;
   transform: rotate(-1.5deg);
-  transition: transform 0.12s;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
 }
+.btn-main:active { transform: rotate(-1.5deg) translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn-main:hover { transform: rotate(1deg); background: var(--cream); }
 .btn-plain {
   font-weight: 700;
@@ -449,6 +547,9 @@ body.typing .history { opacity: 0.15; }
   .corner { font-size: 10px; }
   .modes { margin: 14px 0 22px; }
   .hint .more { display: none; }
+  .seal { width: 76px; height: 76px; font-size: 8px; }
+  .seal b { font-size: 17px; }
+  .sp1 { display: none; }
 }
 @media (max-width: 640px) {
   .poster { margin: 8px; min-height: calc(100dvh - 16px); padding: 22px 16px 20px; }
@@ -468,6 +569,10 @@ body.typing .history { opacity: 0.15; }
   .b-chars { flex-wrap: wrap; row-gap: 10px; }
   .b-chars div { flex: 1 1 40%; }
   .counter { font-size: 50px; }
+  .modes { gap: 16px 20px; }
+  .grp { gap: 10px; }
+  .grp button { font-size: 19px; min-width: 46px; padding: 6px 9px 8px; }
+  .tape { width: 70px; height: 20px; }
   .counter-row { min-height: 56px; }
   .history th:first-child, .history td:first-child { display: none; }
 }
