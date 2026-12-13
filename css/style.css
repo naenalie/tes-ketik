@@ -90,7 +90,7 @@ main { flex: 1; }
 .corner.tr { right: 6px; text-align: right; }
 .title {
   margin: 0 auto;
-  width: min(600px, 74%);
+  width: min(570px, 62%);
   line-height: 0;
 }
 .title svg { width: 100%; height: auto; overflow: visible; }
@@ -99,9 +99,9 @@ main { flex: 1; }
 
 .keys {
   position: absolute;
-  right: -6px;
+  right: -18px;
   top: 58px;
-  width: clamp(140px, 21vw, 240px);
+  width: clamp(130px, 16vw, 220px);
   overflow: visible;
 }
 .keys .ink-fill { fill: var(--ink); }
@@ -445,7 +445,7 @@ body.typing .history { opacity: 0.15; }
 @media (max-width: 760px) {
   .keys { top: auto; bottom: -26px; right: -10px; width: 110px; }
   .marks { display: none; }
-  .title { width: 100%; margin-top: 46px; }
+  .title { width: 78%; margin: 46px 0 0 4%; }
   .corner { font-size: 10px; }
   .modes { margin: 14px 0 22px; }
   .hint .more { display: none; }
