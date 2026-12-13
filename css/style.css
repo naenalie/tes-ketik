@@ -420,7 +420,38 @@ body.typing .modes,
 body.typing .steps,
 body.typing .card-actions,
 body.typing .foot,
-body.typing .notebook { opacity: .12; }
+body.typing .notebook,
+body.typing .mark { opacity: .12; }
+
+/* ---------- watermark: naenalie's koala peeking over a paper name tag ---------- */
+
+.mark {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  transform: rotate(-4deg);
+  transition: transform .2s, opacity .3s;
+}
+.mark-koala { width: 46px; height: 46px; margin-bottom: -13px; position: relative; z-index: 1; }
+.mark span {
+  --fill: var(--cream);
+  --rad: 9px;
+  --bw: 2.5px;
+  padding: 9px 12px 4px;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+.mark:hover { transform: rotate(3deg) translateY(-3px); }
+.mark:hover .mark-koala { animation: peek .5s ease; }
+.mark:focus-visible { outline: 3px dashed var(--ink); outline-offset: 5px; }
+@keyframes peek { 50% { transform: translateY(-5px) rotate(-6deg); } }
 
 /* ---------- result: a fenced garden bed with notes pinned in it ---------- */
 
@@ -635,6 +666,10 @@ a.tab:hover { transform: translateY(-4px) rotate(0); }
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 680px) {
+  .mark { right: 8px; bottom: 8px; }
+  .mark-koala { width: 36px; height: 36px; margin-bottom: -10px; }
+  .mark span { font-size: 14px; padding: 7px 9px 3px; }
+  .foot { padding-bottom: 70px; }
   body { font-size: 17px; }
   .page { padding: 12px 12px 22px; }
   .c1 { top: 120px; width: 90px; }
@@ -680,6 +715,6 @@ a.tab:hover { transform: translateY(-4px) rotate(0); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .mascot { animation: none; }
+  .mascot, .mark:hover .mark-koala { animation: none; }
   .caret, .words { transition: none; }
 }

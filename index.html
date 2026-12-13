@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
   <!-- drawings used around the page -->
@@ -164,6 +164,23 @@
         <g stroke="#2a2420" stroke-width="2.6" stroke-linejoin="round" filter="url(#wob-soft)">
           <path d="M24 5 L29 18 L43 19 L32 28 L36 42 L24 34 L12 42 L16 28 L5 19 L19 18 Z" fill="#9db2ee"/>
         </g>
+      </symbol>
+      <!-- naenalie's koala (shared drawing, same in every project) -->
+      <symbol id="koala" viewBox="0 0 64 64">
+        <g stroke="#2a2420" stroke-width="2.5" stroke-linejoin="round">
+          <circle cx="13" cy="22" r="11" fill="#a9adb8"/>
+          <circle cx="51" cy="22" r="11" fill="#a9adb8"/>
+          <circle cx="14" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+          <circle cx="50" cy="23" r="5.5" fill="#f4b3bf" stroke="none"/>
+          <ellipse cx="32" cy="36" rx="20" ry="18" fill="#c4c7d0"/>
+        </g>
+        <ellipse cx="32" cy="38" rx="6" ry="7.5" fill="#2a2420"/>
+        <ellipse cx="30" cy="35" rx="1.6" ry="2.2" fill="#fff" opacity=".7"/>
+        <circle cx="22.5" cy="33" r="2.4" fill="#2a2420"/>
+        <circle cx="41.5" cy="33" r="2.4" fill="#2a2420"/>
+        <ellipse cx="19" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+        <ellipse cx="45" cy="41" rx="3.4" ry="2.2" fill="#f28a9e" opacity=".75"/>
+        <path d="M29 47.5q3 2.4 6 0" fill="none" stroke="#2a2420" stroke-width="2" stroke-linecap="round"/>
       </symbol>
     </defs>
   </svg>
@@ -335,6 +352,10 @@
       <p class="small">405 kata dasar &amp; 30 peribahasa. rekor disimpan di peramban ini saja.</p>
     </footer>
   </div>
-  <script type="module" src="js/app.js?v=11"></script>
+  <a class="mark" href="https://github.com/naenalie" title="dibuat oleh naenalie">
+    <svg class="mark-koala" aria-hidden="true"><use href="#koala"/></svg>
+    <span class="wob">naenalie</span>
+  </a>
+  <script type="module" src="js/app.js?v=12"></script>
 </body>
 </html>
