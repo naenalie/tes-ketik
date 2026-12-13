@@ -4,16 +4,16 @@ A typing speed test that uses Indonesian words instead of English ones. Most typ
 
 **Live:** https://naenalie.github.io/tes-ketik/
 
-![Result screen of tes ketik](docs/screenshot.png)
+![The 30-second test on its blue page](docs/screenshot.png)
 
 ## What it does
 
 - Three kinds of test: a timer (15, 30, 60 or 120 seconds), a fixed number of words (10 to 100), or a single Indonesian proverb (*peribahasa*). After a proverb you get its meaning in plain words.
 - Optional punctuation and numbers. With punctuation on, the words come in short sentences with capitals, commas and full stops.
 - Your score: words per minute, raw speed, accuracy, consistency, and a count of correct, wrong, extra and skipped letters.
-- A chart of your speed second by second, with a red dot on every second where you made a mistake.
+- A chart of your speed second by second, with a dot on every second where you made a mistake.
 - Personal bests for each test setting and your last 50 results, saved in the browser's localStorage. Nothing leaves your machine.
-- Works with a phone keyboard too. A hidden input catches what you type, so the on-screen keyboard opens when you tap the card.
+- Works with a phone keyboard too. A hidden input catches what you type, so the on-screen keyboard opens when you tap the words.
 
 Press `Esc` any time to start over with new words. The clock only starts on your first letter.
 
@@ -25,7 +25,7 @@ Like most typing tests, you can backspace into the previous word only if it has 
 
 ## The look
 
-The colours come from a vegetable stall photo: crate blue, tomato red, citrus yellow, lettuce and green-bean greens, orange. The layout borrows from flat illustrated posters, with thick black outlines, hard shadows and chunky type (Titan One for headings, Space Mono for the text you type).
+The whole page is printed like a small poster in one flat colour, and the colour changes with the mode: crate blue for the timer, green-bean green for word counts, tomato red for proverbs. The six inks come from a photo of a vegetable stall. On top of that sit flat blocks with no shadows or gradients: sticker-shaped mode pickers, an arched *TES KETIK* in Titan One, two hand-drawn keycaps, and a results board where words per minute gets a big yellow block and accuracy gets an orange disc. The text you type is set straight on the colour in Space Mono, and mistakes show up as yellow blocks under the wrong letters.
 
 ## Running it
 
