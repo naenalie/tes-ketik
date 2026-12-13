@@ -90,14 +90,15 @@ main { flex: 1; }
   text-transform: uppercase;
 }
 .corner.tl { left: 6px; text-align: left; }
-.corner.tr { right: 4px; top: 2px; }
+.corner.tr { left: 30px; top: 74px; }
+.seal span { font-size: 8.5px; letter-spacing: 0.04em; }
 .seal {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 96px;
-  height: 96px;
+  width: 104px;
+  height: 104px;
   border: 3px solid var(--yellow);
   border-radius: 50%;
   outline: 2px dashed var(--yellow);
@@ -172,6 +173,7 @@ main { flex: 1; }
   overflow: visible;
 }
 .marks path { stroke-width: 6; stroke-linecap: round; fill: none; }
+.marks { display: none; }
 
 /* ---------- mode stickers: every choice is its own cut-out ---------- */
 .modes {
@@ -547,6 +549,7 @@ body.typing .history { opacity: 0.15; }
   .corner { font-size: 10px; }
   .modes { margin: 14px 0 22px; }
   .hint .more { display: none; }
+  .corner.tr { left: auto; right: 2px; top: 0; }
   .seal { width: 76px; height: 76px; font-size: 8px; }
   .seal b { font-size: 17px; }
   .sp1 { display: none; }
