@@ -552,6 +552,7 @@ body.typing .history { opacity: 0.15; }
   .corner.tr { left: auto; right: 2px; top: 0; }
   .seal { width: 76px; height: 76px; font-size: 8px; }
   .seal b { font-size: 17px; }
+  .seal span { display: none; }
   .sp1 { display: none; }
 }
 @media (max-width: 640px) {
