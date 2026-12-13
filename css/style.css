@@ -19,12 +19,11 @@
 
   /* page colour per mode, set on <html data-mode> */
   --bg: var(--blue);
-  --title-back: var(--red);
   --mark: var(--red);
   --disc: var(--orange);
 }
-html[data-mode="words"] { --bg: var(--beans); --title-back: var(--ink); }
-html[data-mode="quote"] { --bg: var(--red); --title-back: var(--blue); --mark: var(--blue); --disc: var(--blue); }
+html[data-mode="words"] { --bg: var(--beans); }
+html[data-mode="quote"] { --bg: var(--red); --mark: var(--blue); --disc: var(--blue); }
 
 * { box-sizing: border-box; }
 html { background: var(--paper); }
@@ -97,13 +96,12 @@ main { flex: 1; }
 .title svg { width: 100%; height: auto; overflow: visible; }
 .title text { font-family: var(--display); font-size: 122px; letter-spacing: 3px; }
 .title-front { fill: var(--yellow); }
-.title-back { fill: var(--title-back); transform: translate(6px, 6px); }
 
 .keys {
   position: absolute;
   right: -6px;
-  top: 64px;
-  width: clamp(130px, 19vw, 210px);
+  top: 58px;
+  width: clamp(140px, 21vw, 240px);
   overflow: visible;
 }
 .keys .ink-fill { fill: var(--ink); }
