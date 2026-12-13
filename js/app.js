@@ -309,7 +309,10 @@ function showResult() {
   $('r-raw').textContent = fmt(st.raw);
   $('r-cons').textContent = `${fmt(st.consistency)}%`;
   const c = st.chars;
-  $('r-chars').textContent = `${c.correct}/${c.incorrect}/${c.extra}/${c.missed}`;
+  $('r-ok').textContent = c.correct;
+  $('r-bad').textContent = c.incorrect;
+  $('r-extra').textContent = c.extra;
+  $('r-missed').textContent = c.missed;
   $('r-time').textContent = `${fmt(st.seconds, 1)} dtk`;
   $('r-mode').textContent = modeLabel(s);
 
@@ -350,9 +353,12 @@ function drawChart(st) {
   const secs = Math.max(1, st.seconds);
   const raw = st.perSecond.map(r => ({ s: Math.min(r.s, secs), v: r.raw }));
   const wpm = st.samples.map(p => ({ s: p.s, v: p.wpm }));
-  const top = niceMax(Math.max(10, ...raw.map(p => p.v), ...wpm.map(p => p.v)));
+  // A burst of keys in one second can spike far above the rest; don't let it squash the chart.
+  const peak = Math.max(10, ...wpm.map(p => p.v));
+  const top = niceMax(Math.max(peak, Math.min(Math.max(0, ...raw.map(p => p.v)), peak * 1.6)));
+  const clip = v => Math.min(v, top);
   const x = s => padL + (s / secs) * (W - padL - padR);
-  const y = v => padT + (1 - v / top) * (H - padT - padB);
+  const y = v => padT + (1 - clip(v) / top) * (H - padT - padB);
   const path = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.s).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
 
   const out = [];

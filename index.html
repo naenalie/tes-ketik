@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Titan+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <div class="sheet">
@@ -78,10 +78,14 @@
           <div class="tile t-raw"><span class="tl">mentah</span><span class="tv" id="r-raw"></span></div>
           <div class="tile t-cons"><span class="tl">konsistensi</span><span class="tv" id="r-cons"></span></div>
           <div class="tile t-time"><span class="tl">waktu</span><span class="tv" id="r-time"></span></div>
-          <div class="tile t-chars wide">
+          <div class="tile t-chars">
             <span class="tl">huruf</span>
-            <span class="tv" id="r-chars"></span>
-            <span class="tsub">benar / salah / berlebih / terlewat</span>
+            <dl class="split">
+              <div><dt>benar</dt><dd id="r-ok"></dd></div>
+              <div><dt>salah</dt><dd id="r-bad"></dd></div>
+              <div><dt>berlebih</dt><dd id="r-extra"></dd></div>
+              <div><dt>terlewat</dt><dd id="r-missed"></dd></div>
+            </dl>
           </div>
         </div>
         <p class="meaning" id="r-meaning" hidden></p>
@@ -112,6 +116,6 @@
       </span>
     </footer>
   </div>
-  <script type="module" src="js/app.js?v=2"></script>
+  <script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>
