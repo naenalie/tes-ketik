@@ -25,7 +25,7 @@ Like most typing tests, you can backspace into the previous word only if it has 
 
 ## The look
 
-The whole page is printed like a small poster in one flat colour, and the colour changes with the mode: crate blue for the timer, green-bean green for word counts, tomato red for proverbs. The six inks come from a photo of a vegetable stall. On top of that sit flat blocks with no shadows or gradients: sticker-shaped mode pickers, an arched *TES KETIK* in Titan One, two hand-drawn keycaps, and a results board where words per minute gets a big yellow block and accuracy gets an orange disc. The text you type is set straight on the colour in Space Mono, and mistakes show up as yellow blocks under the wrong letters.
+The whole page is printed like a small poster in one flat colour, and the colour changes with the mode: crate blue for the timer, green-bean green for word counts, tomato red for proverbs. The six inks come from a photo of a vegetable stall. Every option is its own sticker, cut a little crooked, with a thick ink border and a hard offset shadow (no blur, no gradients); the one you pick turns red, tilts further and gets a star. Around them sit a round sheet stamp with today's date, strips of tape on the corners, small sparks, an arched *TES KETIK* in Titan One and two hand-drawn keycaps. The results board follows the same rules: words per minute gets a big yellow block and accuracy an orange disc. The text you type is set straight on the colour in Space Mono, and mistakes show up as yellow blocks under the wrong letters.
 
 ## Running it
 
