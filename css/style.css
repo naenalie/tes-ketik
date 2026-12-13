@@ -454,6 +454,7 @@ body.typing .history { opacity: 0.15; }
   .poster { margin: 8px; min-height: calc(100dvh - 16px); padding: 22px 16px 20px; }
   .poster::before { inset: 6px; border-width: 2px; }
   .keys { display: none; }
+  .title { width: 90%; margin-top: 44px; }
   .board {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
